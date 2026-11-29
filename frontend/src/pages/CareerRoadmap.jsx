@@ -12,6 +12,7 @@ export default function CareerRoadmap() {
   const [loading, setLoading] = useState(false);
   const [pageLoading, setPageLoading] = useState(true);
   const [error, setError] = useState("");
+  const [activeTab, setActiveTab] = useState("roadmap");
 
   const roleOptions = [
     "Frontend Developer",
@@ -117,6 +118,8 @@ export default function CareerRoadmap() {
       }
 
       setSelectedRoadmap(data.roadmap);
+      
+      setActiveTab("roadmap");
     } catch (err) {
       setError(err.message);
     }
@@ -309,60 +312,165 @@ export default function CareerRoadmap() {
                   {roadmapData?.summary || selectedRoadmap.summary}
                 </p>
 
+                                
+                <div className="mt-5 flex flex-wrap gap-2 border-b border-neutral-200">
+                {[
+                    { id: "roadmap", label: "Career Roadmap" },
+                    { id: "projects", label: "Projects" },
+                    { id: "interview", label: "Interview Preparation" },
+                ].map((tab) => (
+                    <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`border-b-2 px-4 py-3 text-sm font-medium transition ${
+                        activeTab === tab.id
+                        ? "border-violet-600 text-violet-700"
+                        : "border-transparent text-neutral-500 hover:text-neutral-800"
+                    }`}
+                    >
+                    {tab.label}
+                    </button>
+                ))}
+                </div>
+
+                {/* Career Roadmap tab */}
+                {activeTab === "roadmap" && (
                 <div className="mt-6 flex flex-col gap-5">
-                  {(roadmapData?.phases || []).map((phase, phaseIndex) => (
+                    {(roadmapData?.phases || []).map((phase, phaseIndex) => (
                     <article key={`${phase.title}-${phaseIndex}`}>
-                      <h3 className="font-semibold text-neutral-900">
+                        <h3 className="font-semibold text-neutral-900">
                         {phaseIndex + 1}. {phase.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-neutral-500">
+                        </h3>
+
+                        <p className="mt-1 text-sm text-neutral-500">
                         {phase.objective}
-                      </p>
+                        </p>
 
-                      <div className="mt-3 flex flex-col gap-2">
+                        <div className="mt-3 flex flex-col gap-2">
                         {(phase.tasks || []).map((task) => {
-                          const isCompleted = (
+                            const isCompleted = (
                             selectedRoadmap.completedItems || []
-                          ).includes(task.id);
+                            ).includes(task.id);
 
-                          return (
+                            return (
                             <label
-                              key={task.id}
-                              className="flex cursor-pointer gap-3 rounded-lg border border-neutral-200 p-3"
+                                key={task.id}
+                                className="flex cursor-pointer gap-3 rounded-lg border border-neutral-200 p-3"
                             >
-                              <input
+                                <input
                                 type="checkbox"
                                 checked={isCompleted}
                                 onChange={(event) =>
-                                  updateProgress(task.id, event.target.checked)
+                                    updateProgress(task.id, event.target.checked)
                                 }
                                 className="mt-1 accent-violet-600"
-                              />
-                              <span className="min-w-0 flex-1">
-                                <span className={`block text-sm font-medium ${
-                                  isCompleted ? "text-neutral-400 line-through" : "text-neutral-800"
-                                }`}>
-                                  {task.title}
+                                />
+
+                                <span className="min-w-0 flex-1">
+                                <span
+                                    className={`block text-sm font-medium ${
+                                    isCompleted
+                                        ? "text-neutral-400 line-through"
+                                        : "text-neutral-800"
+                                    }`}
+                                >
+                                    {task.title}
                                 </span>
+
                                 <span className="mt-1 block text-sm text-neutral-500">
-                                  {task.description}
+                                    {task.description}
                                 </span>
+
                                 {task.estimatedHours && (
-                                  <span className="mt-1 block text-xs text-neutral-400">
+                                    <span className="mt-1 block text-xs text-neutral-400">
                                     Estimated: {task.estimatedHours} hours
-                                  </span>
+                                    </span>
                                 )}
-                              </span>
-                              {isCompleted && (
-                                <CheckCircle2 size={17} className="shrink-0 text-green-600" />
-                              )}
+                                </span>
+
+                                {isCompleted && (
+                                <CheckCircle2
+                                    size={17}
+                                    className="shrink-0 text-green-600"
+                                />
+                                )}
                             </label>
-                          );
+                            );
                         })}
-                      </div>
+                        </div>
                     </article>
-                  ))}
+                    ))}
                 </div>
+                )}
+
+                {/* Projects tab */}
+                {activeTab === "projects" && (
+                <div className="mt-6">
+                    {roadmapData?.capstoneProject ? (
+                    <section className="rounded-xl border border-violet-200 bg-violet-50 p-4">
+                        <h3 className="font-semibold text-violet-900">
+                        Capstone Project
+                        </h3>
+
+                        <h4 className="mt-2 font-medium text-neutral-900">
+                        {roadmapData.capstoneProject.title}
+                        </h4>
+
+                        <p className="mt-1 text-sm text-neutral-600">
+                        {roadmapData.capstoneProject.description}
+                        </p>
+
+                        {roadmapData.capstoneProject.milestones?.length > 0 && (
+                        <div className="mt-3">
+                            <p className="text-sm font-medium text-neutral-800">
+                            Project milestones
+                            </p>
+
+                            <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-neutral-600">
+                            {roadmapData.capstoneProject.milestones.map(
+                                (milestone, index) => (
+                                <li key={`${index}-${milestone}`}>
+                                    {milestone}
+                                </li>
+                                )
+                            )}
+                            </ol>
+                        </div>
+                        )}
+                    </section>
+                    ) : (
+                    <p className="text-sm text-neutral-500">
+                        No capstone project is available for this roadmap.
+                    </p>
+                    )}
+                </div>
+                )}
+
+                {/* Interview Preparation tab */}
+                {activeTab === "interview" && (
+                <div className="mt-6">
+                    {roadmapData?.interviewPreparation?.length > 0 ? (
+                    <section className="rounded-xl border border-neutral-200 p-4">
+                        <h3 className="font-semibold text-neutral-900">
+                        Interview Preparation
+                        </h3>
+
+                        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-neutral-600">
+                        {roadmapData.interviewPreparation.map((topic, index) => (
+                            <li key={`${index}-${topic}`}>
+                            {topic}
+                            </li>
+                        ))}
+                        </ul>
+                    </section>
+                    ) : (
+                    <p className="text-sm text-neutral-500">
+                        No interview preparation topics are available for this roadmap.
+                    </p>
+                    )}
+                </div>
+                )}
               </>
             )}
           </section>
