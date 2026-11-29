@@ -382,6 +382,32 @@ export default function CareerRoadmap() {
                                     {task.description}
                                 </span>
 
+                                {task.learningMaterials?.length > 0 && (
+                                  <div className="mt-3">
+                                    <p className="text-xs font-semibold text-neutral-700">
+                                      Learning materials
+                                    </p>
+
+                                    <ul className="mt-1 flex flex-col gap-1">
+                                      {task.learningMaterials.map((material, index) => (
+                                        <li key={`${material.url}-${index}`}>
+                                          <a
+                                            href={material.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-sm text-violet-700 underline underline-offset-2 hover:text-violet-900"
+                                          >
+                                            {material.title}
+                                          </a>
+                                          <span className="ml-2 text-xs text-neutral-500">
+                                            {material.type}
+                                          </span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+
                                 {task.estimatedHours && (
                                     <span className="mt-1 block text-xs text-neutral-400">
                                     Estimated: {task.estimatedHours} hours

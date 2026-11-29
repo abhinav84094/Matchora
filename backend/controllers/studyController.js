@@ -5,6 +5,10 @@ import SkillResource from "../models/SkillResource.js";
 import User from "../models/User.js";
 import Roadmap from "../models/Roadmap.js";
 import { generateCareerRoadmap } from "../services/careerRoadmapService.js";
+import { SKILL_ALIASES } from "../utils/skillAliases.js";
+
+
+
 
 export const getStudyResources = async (req, res) => {
 
@@ -148,13 +152,29 @@ export const generateRoadmap = async (req, res) => {
     });
 
     // Attach verified learning materials from SkillResource collection.
+    const normalizeSkill = (value) =>
+      String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
+
+    const aliasToCanonical = new Map();
+
+    for (const [canonical, aliases] of Object.entries(SKILL_ALIASES)) {
+      aliasToCanonical.set(normalizeSkill(canonical), canonical);
+
+      for (const alias of aliases) {
+        aliasToCanonical.set(normalizeSkill(alias), canonical);
+      }
+    }
+
+    const canonicalizeSkill = (skill) =>
+      aliasToCanonical.get(normalizeSkill(skill)) || null;
+
     const resourceSkills = [
       ...new Set(
         generatedRoadmap.phases.flatMap((phase) =>
           phase.tasks.flatMap((task) =>
-            Array.isArray(task.relatedSkills)
-              ? task.relatedSkills
-              : []
+            (Array.isArray(task.relatedSkills) ? task.relatedSkills : [])
+              .map(canonicalizeSkill)
+              .filter(Boolean)
           )
         )
       ),
@@ -166,31 +186,25 @@ export const generateRoadmap = async (req, res) => {
     }).lean();
 
     const resourceMap = new Map(
-      skillResources.map((item) => [
-        item.skill.trim().toLowerCase(),
-        item,
-      ])
+      skillResources.map((resource) => [resource.skill, resource])
     );
 
     generatedRoadmap.phases.forEach((phase) => {
       phase.tasks.forEach((task) => {
-        const materials = [];
+        const matchedResources = (task.relatedSkills || [])
+          .map(canonicalizeSkill)
+          .filter(Boolean)
+          .map((skill) => resourceMap.get(skill))
+          .filter(Boolean);
 
-        for (const skill of task.relatedSkills || []) {
-          const resource = resourceMap.get(skill.trim().toLowerCase());
-
-          if (!resource) continue;
-
-          materials.push(
-            ...resource.resources.map((item) => ({
-              type: item.type,
-              title: item.title,
-              url: item.url,
-            }))
-          );
-        }
-
-        task.learningMaterials = materials;
+        task.learningMaterials = matchedResources.flatMap((resource, resourceIndex) =>
+          resource.resources.map((item, itemIndex) => ({
+            id: `resource-${resourceIndex + 1}-${itemIndex + 1}`,
+            type: item.type,
+            title: item.title,
+            url: item.url,
+          }))
+        );
       });
     });
 
@@ -374,6 +388,83 @@ export const updateRoadmapProgress = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to update roadmap progress.",
+    });
+  }
+};
+
+
+export const updateLearningResourceProgress = async (req, res) => {
+  try {
+    const { taskId, resourceId, completed } = req.body;
+
+    if (
+      typeof taskId !== "string" ||
+      typeof resourceId !== "string" ||
+      typeof completed !== "boolean"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "taskId, resourceId and completed are required.",
+      });
+    }
+
+    const roadmap = await Roadmap.findOne({
+      _id: req.params.id,
+      user: req.user._id,
+    });
+
+    if (!roadmap) {
+      return res.status(404).json({
+        success: false,
+        message: "Roadmap not found.",
+      });
+    }
+
+    const task = roadmap.roadmapData.phases?.flatMap(
+      (phase) => phase.tasks || []
+    ).find((item) => item.id === taskId);
+
+    if (!task) {
+      return res.status(400).json({
+        success: false,
+        message: "Task does not belong to this roadmap.",
+      });
+    }
+
+    const resourceExists = task.learningMaterials?.some(
+      (resource) => resource.id === resourceId
+    );
+
+    if (!resourceExists) {
+      return res.status(400).json({
+        success: false,
+        message: "Resource does not belong to this task.",
+      });
+    }
+
+    const progressId = `${taskId}:${resourceId}`;
+
+    const update = completed
+      ? { $addToSet: { completedLearningResources: progressId } }
+      : { $pull: { completedLearningResources: progressId } };
+
+    await Roadmap.updateOne(
+      { _id: roadmap._id, user: req.user._id },
+      update
+    );
+
+    return res.status(200).json({
+      success: true,
+      taskId,
+      resourceId,
+      completed,
+    });
+  } catch (error) {
+    console.error("Learning resource progress update error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update learning resource progress.",
     });
   }
 };

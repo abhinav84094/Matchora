@@ -5,6 +5,7 @@ import {
   getMyRoadmaps,
   getRoadmapById,
   updateRoadmapProgress,
+  updateLearningResourceProgress,
 } from "../controllers/studyController.js";
 
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -27,5 +28,8 @@ router.get("/roadmaps/:id", authMiddleware, getRoadmapById);
 
 
 router.patch("/roadmaps/:id/progress", authMiddleware, updateRoadmapProgress);
+
+
+router.patch("/roadmaps/:id/resources-progress",authMiddleware,  updateLearningResourceProgress);
 
 export default router;

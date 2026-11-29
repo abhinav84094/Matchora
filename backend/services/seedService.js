@@ -28,5 +28,6 @@ export const seedSkillResources = async () => {
     console.log(`   Updated  : ${result.modifiedCount}`);
   } catch (err) {
     console.error("Seed failed:", err.message);
+    throw err;
   }
 };

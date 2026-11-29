@@ -37,6 +37,12 @@ const roadmapSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+
+    // IDs of completed learning resources, scoped to their roadmap task
+    completedLearningResources: {
+      type: [String],
+      default: [],
+    },
   },
   {
     timestamps: true,
