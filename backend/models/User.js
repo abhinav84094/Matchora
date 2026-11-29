@@ -48,11 +48,22 @@ const userSchema = new mongoose.Schema(
         type: Date,
         default: null,
       },
+      proPlanType: {
+        type: String,
+        enum: ["monthly", "yearly"],
+        default: null,
+      },
 
       razorpayCustomerId: {
         type: String,
         default: null,
       },
+
+    roadmapQuotaRemaining: {
+      type: Number,
+      min: 0,
+      default: 3,
+    },
 
     preferences: {
       preferredRoles: [

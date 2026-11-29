@@ -42,6 +42,11 @@ const paymentOrderSchema = new mongoose.Schema(
       default: "INR",
     },
 
+    roadmapQuotaCredited: {
+      type: Boolean,
+      default: false,
+    },
+
     status: {
       type: String,
       enum: ["created", "paid", "failed"],

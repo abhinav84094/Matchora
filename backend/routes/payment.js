@@ -152,19 +152,59 @@ router.post("/verify", authMiddleware, async (req, res) => {
     expiresAt.setDate(expiresAt.getDate() + duration);
 
     // Update PaymentOrder
-    paymentOrder.paymentId = razorpay_payment_id;
-    paymentOrder.signature = razorpay_signature;
-    paymentOrder.status = "paid";
-    paymentOrder.paidAt = now;
-    paymentOrder.expiresAt = expiresAt;
+    const quotaToAdd = plan === "monthly" ? 30 : 400;
 
-    await paymentOrder.save();
+    const session = await mongoose.startSession();
 
-    // Update User subscription
-    await User.findByIdAndUpdate(req.user._id, {
-      plan: "pro",
-      planExpiresAt: expiresAt,
-    });
+    try {
+      await session.withTransaction(async () => {
+        // Claim this payment only if it has not already been processed.
+        const claimedOrder = await PaymentOrder.findOneAndUpdate(
+          {
+            _id: paymentOrder._id,
+            status: "created",
+            $or: [
+              { roadmapQuotaCredited: false },
+              { roadmapQuotaCredited: { $exists: false } },
+            ],
+          },
+          {
+            $set: {
+              paymentId: razorpay_payment_id,
+              signature: razorpay_signature,
+              status: "paid",
+              paidAt: now,
+              expiresAt,
+              roadmapQuotaCredited: true,
+            },
+          },
+          {
+            new: true,
+            session,
+          }
+        );
+
+        if (!claimedOrder) {
+          throw new Error("PAYMENT_ALREADY_PROCESSED");
+        }
+
+        await User.findByIdAndUpdate(
+          req.user._id,
+          {
+            $set: {
+              plan: "pro",
+              planExpiresAt: expiresAt,
+            },
+            $inc: {
+              roadmapQuotaRemaining: quotaToAdd,
+            },
+          },
+          { session }
+        );
+      });
+    } finally {
+      await session.endSession();
+    }
 
     res.json({
       success: true,
