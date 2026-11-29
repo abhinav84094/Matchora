@@ -7,1198 +7,706 @@ import {
   ShieldCheck,
   CheckCircle2,
   Briefcase,
-  Building2
+  Building2,
+  Target,
+  BookOpen,
+  ListChecks,
+  TrendingUp,
+  GraduationCap,
+  Compass,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
 
+const currentFeatures = [
+  {
+    icon: FileText,
+    title: "Resume Analysis",
+    description:
+      "Upload your resume to extract relevant details and understand your skills, education, and experience.",
+  },
+  {
+    icon: Target,
+    title: "Match Analysis",
+    description:
+      "Review how your resume aligns with a job opportunity, including relevant skills and areas to improve.",
+  },
+  {
+    icon: Search,
+    title: "Job Discovery",
+    description:
+      "Discover software and technology opportunities based on your profile and job-search preferences.",
+  },
+  {
+    icon: Briefcase,
+    title: "Application Tracking",
+    description:
+      "Keep your job applications organized and follow their progress from one dashboard.",
+  },
+  {
+    icon: BookOpen,
+    title: "Learning Roadmap",
+    description:
+      "Use a structured learning roadmap with curated playlists and resources to work on skill gaps.",
+  },
+  {
+    icon: ListChecks,
+    title: "Learning Progress",
+    description:
+      "Mark learning resources as completed and keep your progress saved as you continue learning.",
+  },
+];
+
+const workflowSteps = [
+  "Create your account",
+  "Upload your resume",
+  "Review your resume analysis",
+  "Explore relevant job opportunities",
+  "Check your Match Analysis",
+  "Track applications and learning progress",
+];
+
+const audiences = [
+  "Students",
+  "Fresh Graduates",
+  "Software Engineers",
+  "Frontend Developers",
+  "Backend Developers",
+  "Full Stack Developers",
+  "Internship Seekers",
+  "Career Switchers",
+];
+
+const technologies = [
+  "React",
+  "Node.js",
+  "Express",
+  "MongoDB",
+  "Google OAuth",
+  "Tailwind CSS",
+];
+
+const faqs = [
+  {
+    q: "What is Matchora?",
+    a: "Matchora is a job-search platform for technology candidates. It brings resume analysis, job discovery, Match Analysis, application tracking, and a learning roadmap together.",
+  },
+  {
+    q: "What does Match Analysis show?",
+    a: "Match Analysis helps you review how your resume aligns with a job opportunity and highlights relevant skills and areas you may want to improve.",
+  },
+  {
+    q: "What is the Learning Roadmap?",
+    a: "The Learning Roadmap organizes learning playlists and resources. You can mark resources as completed and keep track of your progress.",
+  },
+  {
+    q: "Which job opportunities does Matchora support?",
+    a: "Matchora currently focuses on technology and software engineering opportunities. Available sources and listings may vary.",
+  },
+  {
+    q: "Is Matchora free to use?",
+    a: "Matchora is currently free to use. Features and availability may change as the platform develops.",
+  },
+  {
+    q: "Who is Matchora built for?",
+    a: "Matchora is designed for students, fresh graduates, software engineers, and others building careers in technology.",
+  },
+];
+
 export default function AboutMatchora() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-violet-50 via-white to-white">
-
-      {/* ================= NAVBAR ================= */}
-
-      <header className="sticky top-0 z-50 backdrop-blur bg-white/80 border-b border-neutral-100">
-
-        <div className="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between">
-
-          <Link
-            to="/"
-            className="flex items-center gap-3"
-          >
-
-            <div className="w-12 h-12 rounded-2xl bg-violet-600 flex items-center justify-center shadow-lg">
-
+      {/* NAVBAR */}
+      <header className="sticky top-0 z-50 border-b border-neutral-100 bg-white/80 backdrop-blur">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-8">
+          <Link to="/" className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 shadow-lg">
               <Sparkles className="text-white" size={22} />
-
             </div>
 
             <div>
-
-              <h2 className="font-black text-2xl">
-
-                Match
-                <span className="text-violet-600">
-                  ora
-                </span>
-
+              <h2 className="text-2xl font-black">
+                Match<span className="text-violet-600">ora</span>
               </h2>
-
               <p className="text-xs text-neutral-500">
-
-                AI Powered Tech Job Search
-
+                AI-powered tech job search
               </p>
-
             </div>
-
           </Link>
 
           <Link
             to="/"
-            className="rounded-2xl border border-neutral-200 px-6 py-3 font-semibold hover:bg-neutral-50 transition"
+            className="rounded-2xl border border-neutral-200 px-4 py-3 font-semibold transition hover:bg-neutral-50 sm:px-6"
           >
-            Back To Home
+            Back to Home
           </Link>
-
         </div>
-
       </header>
 
-      {/* ================= HERO ================= */}
-
-      <section className="max-w-7xl mx-auto px-8 py-24 grid lg:grid-cols-2 gap-20 items-center">
-
-        {/* LEFT */}
-
+      {/* HERO */}
+      <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-24">
         <div>
-
-          <span className="inline-flex items-center gap-2 rounded-full bg-violet-100 px-5 py-2 text-violet-700 font-semibold">
-
+          <span className="inline-flex items-center gap-2 rounded-full bg-violet-100 px-5 py-2 font-semibold text-violet-700">
             <Sparkles size={16} />
-
             About Matchora
-
           </span>
 
-          <h1 className="text-6xl font-black leading-tight mt-8">
-
-            Built For
-
-            <span className="text-violet-600">
-              {" "}Software Engineers
-            </span>
-
-            <br />
-
-            Looking For Their
-
-            <br />
-
-            Next LinkedIn Job.
-
+          <h1 className="mt-8 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
+            A clearer path to your
+            <span className="text-violet-600"> next tech opportunity.</span>
           </h1>
 
-          <p className="text-neutral-500 text-lg leading-8 mt-8 max-w-xl">
-
-            Matchora is an AI-powered platform built specifically
-            for software engineers. We help you analyze your
-            resume, discover matching LinkedIn opportunities,
-            improve your ATS score, and keep every application
-            organized from one dashboard.
-
+          <p className="mt-8 max-w-xl text-lg leading-8 text-neutral-600">
+            Matchora brings resume analysis, job discovery, Match Analysis,
+            application tracking, and a guided Learning Roadmap into one
+            platform—so technology candidates can organize their search and
+            keep moving forward.
           </p>
 
-          <div className="flex gap-5 mt-10">
-
+          <div className="mt-10 flex flex-wrap gap-4">
             <Link
               to="/"
-              className="rounded-2xl bg-violet-600 text-white px-8 py-4 flex items-center gap-2 font-semibold hover:bg-violet-700 transition"
+              className="inline-flex items-center gap-2 rounded-2xl bg-violet-600 px-7 py-4 font-semibold text-white transition hover:bg-violet-700"
             >
-
               Start Matching
-
               <ArrowRight size={18} />
-
             </Link>
 
             <a
               href="#story"
-              className="rounded-2xl border border-neutral-200 px-8 py-4 font-semibold hover:bg-neutral-50 transition"
+              className="rounded-2xl border border-neutral-200 px-7 py-4 font-semibold transition hover:bg-neutral-50"
             >
-
               Our Story
-
             </a>
-
           </div>
-
         </div>
 
-        {/* RIGHT */}
-
+        {/* PRODUCT PREVIEW */}
         <div className="relative">
-
-          <div className="bg-white rounded-[40px] border border-neutral-200 shadow-2xl p-10">
-
-            <div className="flex justify-between items-center">
-
+          <div className="rounded-[32px] border border-neutral-200 bg-white p-6 shadow-2xl sm:rounded-[40px] sm:p-10">
+            <div className="flex items-start justify-between gap-4">
               <div>
-
-                <p className="text-sm text-neutral-500">
-
-                  Resume ATS Score
-
-                </p>
-
-                <h2 className="text-5xl font-black mt-2">
-
-                  92%
-
+                <p className="text-sm text-neutral-500">Your job search</p>
+                <h2 className="mt-2 text-2xl font-black sm:text-3xl">
+                  One organized workspace
                 </h2>
-
-                <p className="text-emerald-600 font-semibold mt-2">
-
-                  Excellent
-
-                </p>
-
               </div>
 
-              <div className="w-24 h-24 rounded-full border-[10px] border-violet-600 border-r-violet-200 border-b-violet-200"></div>
-
-            </div>
-
-            <div className="mt-10">
-
-              <h3 className="font-bold">
-
-                Skills Detected
-
-              </h3>
-
-              <div className="flex flex-wrap gap-3 mt-5">
-
-                {[
-                  "React",
-                  "Node.js",
-                  "MongoDB",
-                  "Express",
-                  "JavaScript",
-                  "REST APIs",
-                ].map((skill) => (
-
-                  <span
-                    key={skill}
-                    className="rounded-full bg-violet-100 text-violet-700 px-4 py-2 text-sm"
-                  >
-
-                    {skill}
-
-                  </span>
-
-                ))}
-
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-100">
+                <Sparkles className="text-violet-600" />
               </div>
-
             </div>
 
-            <div className="mt-10 rounded-3xl bg-neutral-50 p-6">
-
-              <div className="flex items-center justify-between">
-
-                <div className="flex gap-4">
-
-                  <div className="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center">
-
-                    <Briefcase
-                      className="text-violet-600"
-                    />
-
-                  </div>
-
-                  <div>
-
-                    <h3 className="font-bold">
-
-                      Software Engineer
-
-                    </h3>
-
-                    <p className="text-sm text-neutral-500">
-
-                      Google • Bengaluru
-
-                    </p>
-
-                  </div>
-
+            <div className="mt-8 space-y-4">
+              <div className="flex items-center gap-4 rounded-2xl bg-violet-50 p-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white">
+                  <FileText className="text-violet-600" />
                 </div>
-
-                <span className="rounded-full bg-emerald-100 text-emerald-700 px-4 py-2 text-sm font-semibold">
-
-                  95% Match
-
-                </span>
-
+                <div>
+                  <h3 className="font-bold">Resume Analysis</h3>
+                  <p className="mt-1 text-sm text-neutral-500">
+                    Review your profile and skills
+                  </p>
+                </div>
               </div>
 
+              <div className="flex items-center gap-4 rounded-2xl bg-blue-50 p-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white">
+                  <Target className="text-blue-600" />
+                </div>
+                <div>
+                  <h3 className="font-bold">Match Analysis</h3>
+                  <p className="mt-1 text-sm text-neutral-500">
+                    Understand job-to-resume alignment
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 rounded-2xl bg-emerald-50 p-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white">
+                  <BookOpen className="text-emerald-600" />
+                </div>
+                <div>
+                  <h3 className="font-bold">Learning Roadmap</h3>
+                  <p className="mt-1 text-sm text-neutral-500">
+                    Follow resources and track completion
+                  </p>
+                </div>
+              </div>
             </div>
 
+            <div className="mt-6 rounded-2xl border border-neutral-100 p-5">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100">
+                  <Briefcase className="text-orange-600" />
+                </div>
+                <div>
+                  <h3 className="font-bold">Application Tracker</h3>
+                  <p className="text-sm text-neutral-500">
+                    Keep applications organized
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Floating Card */}
-
-          <div className="absolute -left-10 top-20 bg-white border border-neutral-100 shadow-xl rounded-3xl p-5 w-60">
-
-            <div className="flex gap-4">
-
-              <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
-
-                <Building2
-                  className="text-blue-700"
-                />
-
+          <div className="absolute -bottom-6 -right-3 hidden rounded-2xl border border-neutral-100 bg-white p-4 shadow-xl sm:block lg:-right-8">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100">
+                <TrendingUp className="text-violet-600" />
               </div>
-
               <div>
-
-                <h4 className="font-semibold">
-
-                  LinkedIn Jobs
-
-                </h4>
-
-                <p className="text-xs text-neutral-500 mt-1">
-
-                  Personalized opportunities
-                  updated daily.
-
+                <p className="font-bold">Keep making progress</p>
+                <p className="text-xs text-neutral-500">
+                  Jobs, skills, and learning
                 </p>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
+      </section>
 
-      </section>      {/* ================= OUR STORY ================= */}
-
-      <section
-        id="story"
-        className="max-w-7xl mx-auto px-8 py-24"
-      >
-
+      {/* OUR STORY */}
+      <section id="story" className="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-24">
         <div className="text-center">
-
-          <span className="text-violet-600 font-semibold uppercase tracking-widest">
-
+          <span className="font-semibold uppercase tracking-widest text-violet-600">
             Our Story
-
           </span>
 
-          <h2 className="text-5xl font-black mt-5">
-
+          <h2 className="mt-5 text-3xl font-black sm:text-5xl">
             Why Matchora Exists
-
           </h2>
 
-          <p className="max-w-3xl mx-auto text-neutral-500 leading-8 mt-8 text-lg">
-
-            Job searching has become unnecessarily repetitive.
-            Developers spend hours searching LinkedIn, opening
-            hundreds of listings, uploading resumes repeatedly,
-            and manually tracking applications.
-
-            <br /><br />
-
-            Matchora was built to simplify that entire workflow.
-            Instead of managing multiple tabs and spreadsheets,
-            everything is organized in one intelligent platform.
-
+          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-neutral-600">
+            Job searching can involve switching between job listings, resumes,
+            application notes, and learning resources. It can be difficult to
+            keep the whole process organized while also preparing for the next
+            opportunity.
+            <br />
+            <br />
+            Matchora is built to bring these parts of the technology job search
+            into one workspace—helping candidates understand their profile,
+            explore opportunities, track applications, and follow a learning
+            plan.
           </p>
-
         </div>
-
       </section>
 
-      {/* ================= THE PROBLEM ================= */}
-
-      <section className="bg-neutral-50 py-24">
-
-        <div className="max-w-7xl mx-auto px-8">
-
+      {/* THE PROBLEM */}
+      <section className="bg-neutral-50 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <div className="text-center">
-
-            <span className="text-red-500 font-semibold uppercase">
-
-              The Problem
-
+            <span className="font-semibold uppercase tracking-widest text-violet-600">
+              The Challenge
             </span>
-
-            <h2 className="text-5xl font-black mt-5">
-
-              Traditional Job Search
-              Is Time Consuming
-
+            <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+              A job search has many moving parts
             </h2>
-
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-10 mt-20">
-
-            <div className="bg-white rounded-[36px] border border-red-100 shadow-sm p-10">
-
-              <h3 className="text-3xl font-bold">
-
-                Current Workflow
-
+          <div className="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-2">
+            <div className="rounded-[30px] border border-red-100 bg-white p-7 sm:rounded-[36px] sm:p-10">
+              <h3 className="text-2xl font-bold sm:text-3xl">
+                Without one workspace
               </h3>
 
-              <div className="mt-10 space-y-6">
-
+              <div className="mt-8 space-y-5">
                 {[
-                  "Open LinkedIn",
-                  "Search Jobs",
-                  "Open Hundreds of Listings",
-                  "Upload Resume Again",
-                  "Forget Applications",
-                  "Repeat Tomorrow",
+                  "Search across job listings",
+                  "Review role requirements manually",
+                  "Keep resume versions and notes",
+                  "Remember where you applied",
+                  "Find resources for missing skills",
                 ].map((item) => (
-
-                  <div
-                    key={item}
-                    className="flex gap-4 items-center"
-                  >
-
-                    <div className="w-11 h-11 rounded-full bg-red-100 flex items-center justify-center font-bold text-red-600">
-
-                      ✕
-
-                    </div>
-
-                    <p className="text-lg">
-
-                      {item}
-
-                    </p>
-
+                  <div key={item} className="flex items-center gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 font-bold text-red-600">
+                      ×
+                    </span>
+                    <p className="text-base sm:text-lg">{item}</p>
                   </div>
-
                 ))}
-
               </div>
-
             </div>
 
-            <div className="bg-white rounded-[36px] border border-emerald-100 shadow-sm p-10">
-
-              <h3 className="text-3xl font-bold">
-
+            <div className="rounded-[30px] border border-emerald-100 bg-white p-7 sm:rounded-[36px] sm:p-10">
+              <h3 className="text-2xl font-bold sm:text-3xl">
                 With Matchora
-
               </h3>
 
-              <div className="mt-10 space-y-6">
-
+              <div className="mt-8 space-y-5">
                 {[
-                  "Upload Resume Once",
-                  "AI Resume Analysis",
-                  "ATS Score",
-                  "Matching LinkedIn Jobs",
-                  "Track Applications",
-                  "Everything In One Dashboard",
+                  "Analyze your resume",
+                  "Explore relevant opportunities",
+                  "Review Match Analysis",
+                  "Track job applications",
+                  "Follow a Learning Roadmap",
                 ].map((item) => (
-
-                  <div
-                    key={item}
-                    className="flex gap-4 items-center"
-                  >
-
-                    <div className="w-11 h-11 rounded-full bg-emerald-100 flex items-center justify-center">
-
-                      <CheckCircle2
-                        className="text-emerald-600"
-                        size={20}
-                      />
-
-                    </div>
-
-                    <p className="text-lg">
-
-                      {item}
-
-                    </p>
-
+                  <div key={item} className="flex items-center gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100">
+                      <CheckCircle2 className="text-emerald-600" size={20} />
+                    </span>
+                    <p className="text-base sm:text-lg">{item}</p>
                   </div>
-
                 ))}
-
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       </section>
 
-      {/* ================= WHY LINKEDIN ================= */}
-
-      <section className="max-w-7xl mx-auto px-8 py-24">
-
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-
-          <div>
-
-            <div className="w-20 h-20 rounded-3xl bg-blue-100 flex items-center justify-center">
-
-              <Building2
-                className="text-blue-700"
-                size={42}
-              />
-
-            </div>
-
-            <h2 className="text-5xl font-black mt-8">
-
-              Why We Started
-              With LinkedIn
-
-            </h2>
-
-            <p className="text-neutral-500 text-lg leading-8 mt-8">
-
-              Matchora currently focuses on LinkedIn because
-              it is one of the world's largest professional
-              networking platforms and a primary destination
-              for software engineering opportunities.
-
-            </p>
-
-            <p className="text-neutral-500 text-lg leading-8 mt-6">
-
-              Rather than trying to support every job platform
-              from day one, we're focused on delivering the
-              best experience possible for LinkedIn users first.
-
-            </p>
-
-          </div>
-
-          <div className="bg-gradient-to-br from-blue-600 to-violet-600 rounded-[40px] text-white p-12">
-
-            <h3 className="text-3xl font-bold">
-
-              Today Matchora Helps You
-
-            </h3>
-
-            <div className="space-y-6 mt-10">
-
-              {[
-                "Discover LinkedIn Tech Jobs",
-                "Analyze Your Resume",
-                "Improve ATS Score",
-                "Track Applications",
-                "Stay Organized",
-              ].map((item) => (
-
-                <div
-                  key={item}
-                  className="flex items-center gap-4"
-                >
-
-                  <CheckCircle2 size={22} />
-
-                  <span className="text-lg">
-
-                    {item}
-
-                  </span>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>      {/* ================= CORE FEATURES ================= */}
-
-      <section className="bg-neutral-50 py-24">
-
-        <div className="max-w-7xl mx-auto px-8">
-
-          <div className="text-center">
-
-            <span className="text-violet-600 font-semibold uppercase tracking-widest">
-
-              Core Features
-
-            </span>
-
-            <h2 className="text-5xl font-black mt-5">
-
-              Everything You Need
-              <br />
-              For Your Job Search
-
-            </h2>
-
-            <p className="text-neutral-500 text-lg mt-6 max-w-3xl mx-auto">
-
-              Matchora focuses on helping software engineers
-              discover better opportunities and organize their
-              job search from one dashboard.
-
-            </p>
-
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 mt-20">
-
-            {/* Resume */}
-
-            <div className="bg-white rounded-[36px] border border-neutral-100 shadow-sm p-10 hover:-translate-y-2 transition">
-
-              <div className="w-16 h-16 rounded-2xl bg-violet-100 flex items-center justify-center">
-
-                <Brain
-                  className="text-violet-600"
-                  size={32}
-                />
-
-              </div>
-
-              <h3 className="text-3xl font-bold mt-8">
-
-                AI Resume Analysis
-
-              </h3>
-
-              <p className="text-neutral-500 mt-5 leading-8">
-
-                Upload your resume and receive detailed
-                AI-powered insights before applying.
-
-              </p>
-
-              <div className="space-y-4 mt-8">
-
-                {[
-                  "ATS Score",
-                  "Resume Strengths",
-                  "Missing Skills",
-                  "Improvement Suggestions",
-                  "Keyword Analysis",
-                ].map((item) => (
-
-                  <div
-                    key={item}
-                    className="flex items-center gap-3"
-                  >
-
-                    <CheckCircle2
-                      className="text-emerald-600"
-                      size={18}
-                    />
-
-                    {item}
-
-                  </div>
-
-                ))}
-
-              </div>
-
-            </div>
-
-            {/* Jobs */}
-
-            <div className="bg-white rounded-[36px] border border-neutral-100 shadow-sm p-10 hover:-translate-y-2 transition">
-
-              <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center">
-
-                <Search
-                  className="text-blue-600"
-                  size={32}
-                />
-
-              </div>
-
-              <h3 className="text-3xl font-bold mt-8">
-
-                LinkedIn Job Discovery
-
-              </h3>
-
-              <p className="text-neutral-500 mt-5 leading-8">
-
-                Discover software engineering opportunities
-                from LinkedIn based on your resume.
-
-              </p>
-
-              <div className="flex flex-wrap gap-3 mt-8">
-
-                {[
-                  "Software Engineer",
-                  "Frontend",
-                  "Backend",
-                  "Full Stack",
-                  "React",
-                  "Node.js",
-                  "Java",
-                  "Python",
-                ].map((role) => (
-
-                  <span
-                    key={role}
-                    className="rounded-full bg-violet-100 text-violet-700 px-4 py-2 text-sm font-medium"
-                  >
-
-                    {role}
-
-                  </span>
-
-                ))}
-
-              </div>
-
-            </div>
-
-            {/* ATS */}
-
-            <div className="bg-white rounded-[36px] border border-neutral-100 shadow-sm p-10 hover:-translate-y-2 transition">
-
-              <div className="w-16 h-16 rounded-2xl bg-emerald-100 flex items-center justify-center">
-
-                <FileText
-                  className="text-emerald-600"
-                  size={32}
-                />
-
-              </div>
-
-              <h3 className="text-3xl font-bold mt-8">
-
-                ATS Optimization
-
-              </h3>
-
-              <p className="text-neutral-500 mt-5 leading-8">
-
-                Improve your resume before applying
-                and increase your chances of getting
-                shortlisted.
-
-              </p>
-
-            </div>
-
-            {/* Tracker */}
-
-            <div className="bg-white rounded-[36px] border border-neutral-100 shadow-sm p-10 hover:-translate-y-2 transition">
-
-              <div className="w-16 h-16 rounded-2xl bg-orange-100 flex items-center justify-center">
-
-                <Briefcase
-                  className="text-orange-600"
-                  size={32}
-                />
-
-              </div>
-
-              <h3 className="text-3xl font-bold mt-8">
-
-                Application Tracker
-
-              </h3>
-
-              <p className="text-neutral-500 mt-5 leading-8">
-
-                Track every application from
-                Applied to Offer without using
-                spreadsheets.
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ================= CURRENT CAPABILITIES ================= */}
-
-      <section className="max-w-7xl mx-auto px-8 py-24">
-
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-
-          <div>
-
-            <span className="text-violet-600 font-semibold uppercase tracking-widest">
-
-              Available Today
-
-            </span>
-
-            <h2 className="text-5xl font-black mt-5">
-
-              What You Can
-              Do Today
-
-            </h2>
-
-            <div className="space-y-5 mt-12">
-
-              {[
-                "Google Authentication",
-                "Resume Upload",
-                "Resume Parsing",
-                "AI Resume Analysis",
-                "ATS Score",
-                "LinkedIn Job Recommendations",
-                "Application Tracking",
-              ].map((item) => (
-
-                <div
-                  key={item}
-                  className="flex gap-4 items-center"
-                >
-
-                  <CheckCircle2
-                    className="text-emerald-600"
-                    size={22}
-                  />
-
-                  <span className="text-lg">
-
-                    {item}
-
-                  </span>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          </div>
-
-          <div className="bg-gradient-to-br from-violet-600 to-indigo-600 rounded-[40px] text-white p-12">
-
-            <h3 className="text-3xl font-bold">
-
-              Our Goal
-
-            </h3>
-
-            <p className="text-violet-100 text-lg leading-8 mt-8">
-
-              We want every software engineer to spend
-              less time searching for jobs and more
-              time preparing for interviews, learning
-              new skills, and building amazing products.
-
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ================= WHO IS IT FOR ================= */}
-
-      <section className="bg-neutral-50 py-24">
-
-        <div className="max-w-7xl mx-auto px-8">
-
-          <div className="text-center">
-
-            <h2 className="text-5xl font-black">
-
-              Built For
-
-            </h2>
-
-            <p className="text-neutral-500 text-lg mt-5">
-
-              Matchora is designed specifically
-              for people building careers in technology.
-
-            </p>
-
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-20">
-
-            {[
-              "Students",
-              "Fresh Graduates",
-              "Software Engineers",
-              "Frontend Developers",
-              "Backend Developers",
-              "Full Stack Developers",
-              "Internship Seekers",
-              "Career Switchers",
-            ].map((item) => (
-
-              <div
-                key={item}
-                className="bg-white rounded-[28px] border border-neutral-100 p-8 shadow-sm text-center hover:shadow-lg transition"
-              >
-
-                <Briefcase
-                  className="mx-auto text-violet-600"
-                  size={34}
-                />
-
-                <h3 className="font-bold mt-6">
-
-                  {item}
-
-                </h3>
-
-              </div>
-
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>      {/* ================= TECHNOLOGY ================= */}
-
-      <section className="max-w-7xl mx-auto px-8 py-24">
-
+      {/* CORE FEATURES */}
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-24">
         <div className="text-center">
-
-          <span className="text-violet-600 font-semibold uppercase tracking-widest">
-
-            Technology
-
+          <span className="font-semibold uppercase tracking-widest text-violet-600">
+            Core Features
           </span>
-
-          <h2 className="text-5xl font-black mt-5">
-
-            Built With Modern Technologies
-
+          <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+            Tools for your tech job search
           </h2>
-
-          <p className="text-neutral-500 text-lg mt-6 max-w-3xl mx-auto">
-
-            Matchora is built using a modern full-stack
-            JavaScript architecture to deliver a fast,
-            secure and reliable experience.
-
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-neutral-600">
+            From understanding your resume to organizing applications and
+            learning, Matchora helps bring your job-search workflow together.
           </p>
-
         </div>
 
-        <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-6 mt-20">
-
-          {[
-            "React",
-            "Node.js",
-            "Express",
-            "MongoDB",
-            "Google OAuth",
-            "Tailwind CSS",
-          ].map((tech) => (
-
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {currentFeatures.map(({ icon: Icon, title, description }) => (
             <div
-              key={tech}
-              className="bg-white border border-neutral-100 rounded-3xl p-8 shadow-sm hover:-translate-y-1 hover:shadow-lg transition text-center"
+              key={title}
+              className="rounded-[28px] border border-neutral-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-8"
             >
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100">
+                <Icon className="text-violet-600" size={28} />
+              </div>
 
-              <h3 className="font-bold text-lg">
-
-                {tech}
-
-              </h3>
-
+              <h3 className="mt-6 text-xl font-bold sm:text-2xl">{title}</h3>
+              <p className="mt-4 leading-7 text-neutral-600">
+                {description}
+              </p>
             </div>
-
           ))}
-
         </div>
-
       </section>
 
-      {/* ================= SECURITY ================= */}
-
-      <section className="bg-neutral-50 py-24">
-
-        <div className="max-w-7xl mx-auto px-8">
-
-          <div className="text-center">
-
-            <span className="text-violet-600 font-semibold uppercase tracking-widest">
-
-              Privacy & Security
-
+      {/* MATCH ANALYSIS */}
+      <section className="bg-violet-50 py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-8 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <span className="font-semibold uppercase tracking-widest text-violet-600">
+              Match Analysis
             </span>
-
-            <h2 className="text-5xl font-black mt-5">
-
-              Your Data Comes First
-
+            <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+              Understand how your profile fits a role
             </h2>
-
+            <p className="mt-7 text-lg leading-8 text-neutral-600">
+              A job title alone does not tell the full story. Match Analysis
+              helps you review the connection between your resume and a job's
+              requirements, so you can make a more informed decision about
+              where to apply and what to work on.
+            </p>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-8 mt-20">
-
-            <div className="bg-white rounded-[32px] border border-neutral-100 p-10 shadow-sm">
-
-              <ShieldCheck
-                className="text-violet-600"
-                size={40}
-              />
-
-              <h3 className="text-2xl font-bold mt-8">
-
-                Secure Google Login
-
-              </h3>
-
-              <p className="text-neutral-500 mt-5 leading-8">
-
-                Authentication is handled securely
-                through Google OAuth.
-
-              </p>
-
+          <div className="rounded-[30px] border border-violet-100 bg-white p-7 shadow-sm sm:rounded-[36px] sm:p-10">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100">
+                <Target className="text-violet-600" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold">Job-to-resume review</h3>
+                <p className="mt-1 text-sm text-neutral-500">
+                  Explore the alignment with a role
+                </p>
+              </div>
             </div>
 
-            <div className="bg-white rounded-[32px] border border-neutral-100 p-10 shadow-sm">
-
-              <ShieldCheck
-                className="text-emerald-600"
-                size={40}
-              />
-
-              <h3 className="text-2xl font-bold mt-8">
-
-                Resume Privacy
-
-              </h3>
-
-              <p className="text-neutral-500 mt-5 leading-8">
-
-                Your resume is private and used only
-                to provide personalized analysis
-                and recommendations.
-
-              </p>
-
+            <div className="mt-8 space-y-4">
+              {[
+                "Review relevant skills",
+                "Identify potential skill gaps",
+                "Use the findings to guide your next steps",
+              ].map((item) => (
+                <div key={item} className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="mt-0.5 shrink-0 text-emerald-600"
+                    size={20}
+                  />
+                  <p className="text-neutral-700">{item}</p>
+                </div>
+              ))}
             </div>
 
-            <div className="bg-white rounded-[32px] border border-neutral-100 p-10 shadow-sm">
-
-              <ShieldCheck
-                className="text-blue-600"
-                size={40}
-              />
-
-              <h3 className="text-2xl font-bold mt-8">
-
-                No Password Storage
-
-              </h3>
-
-              <p className="text-neutral-500 mt-5 leading-8">
-
-                Since we use Google authentication,
-                Matchora never stores your passwords.
-
-              </p>
-
-            </div>
-
+            <p className="mt-7 rounded-2xl bg-neutral-50 p-4 text-sm leading-6 text-neutral-500">
+              Match Analysis is a decision-support feature. It does not
+              guarantee interviews, shortlisting, or job offers.
+            </p>
           </div>
-
         </div>
-
       </section>
 
-      {/* ================= FAQ ================= */}
+      {/* LEARNING ROADMAP */}
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="order-2 rounded-[30px] border border-neutral-200 bg-white p-7 shadow-sm sm:rounded-[36px] sm:p-10 lg:order-1">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100">
+                <GraduationCap className="text-emerald-700" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold">Learning Roadmap</h3>
+                <p className="mt-1 text-sm text-neutral-500">
+                  Learn with a structured resource list
+                </p>
+              </div>
+            </div>
 
-      <section className="max-w-6xl mx-auto px-8 py-24">
+            <div className="mt-8 space-y-4">
+              {[
+                "Explore learning playlists",
+                "Open recommended learning resources",
+                "Mark resources as completed",
+                "Continue from your saved progress",
+              ].map((item, index) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-4 rounded-2xl bg-neutral-50 p-4"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white font-bold text-violet-600">
+                    {index + 1}
+                  </span>
+                  <p className="text-sm font-medium text-neutral-700 sm:text-base">
+                    {item}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
 
+          <div className="order-1 lg:order-2">
+            <span className="font-semibold uppercase tracking-widest text-emerald-700">
+              Learning Roadmap
+            </span>
+            <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+              Turn skill gaps into a learning plan
+            </h2>
+            <p className="mt-7 text-lg leading-8 text-neutral-600">
+              Finding a gap is only one part of career growth. Matchora's
+              Learning Roadmap brings playlists and learning resources
+              together, so you can work through them step by step.
+            </p>
+            <p className="mt-5 text-lg leading-8 text-neutral-600">
+              Mark resources as completed and keep your progress saved. You
+              can return to your roadmap and continue learning alongside your
+              job search.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* WORKFLOW */}
+      <section className="bg-neutral-50 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+          <div className="text-center">
+            <span className="font-semibold uppercase tracking-widest text-violet-600">
+              How It Works
+            </span>
+            <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+              Your job search, step by step
+            </h2>
+          </div>
+
+          <div className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+            {workflowSteps.map((step, index) => (
+              <div
+                key={step}
+                className="flex items-center gap-4 rounded-2xl border border-neutral-100 bg-white p-5"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 font-bold text-violet-700">
+                  {index + 1}
+                </span>
+                <p className="font-semibold text-neutral-800">{step}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHO IT IS FOR */}
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-24">
         <div className="text-center">
-
-          <span className="text-violet-600 font-semibold uppercase tracking-widest">
-
-            FAQ
-
+          <span className="font-semibold uppercase tracking-widest text-violet-600">
+            Who It Is For
           </span>
-
-          <h2 className="text-5xl font-black mt-5">
-
-            Frequently Asked Questions
-
+          <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+            Built for technology careers
           </h2>
-
+          <p className="mt-5 text-lg text-neutral-600">
+            For people exploring, starting, or growing a career in tech.
+          </p>
         </div>
 
-        <div className="space-y-6 mt-20">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+          {audiences.map((item) => (
+            <div
+              key={item}
+              className="rounded-[24px] border border-neutral-100 bg-white p-7 text-center shadow-sm transition hover:shadow-lg"
+            >
+              <Briefcase className="mx-auto text-violet-600" size={32} />
+              <h3 className="mt-5 font-bold">{item}</h3>
+            </div>
+          ))}
+        </div>
+      </section>
 
-          {[
-            {
-              q: "Is Matchora free to use?",
-              a: "Yes. Matchora is currently free for all users.",
-            },
-            {
-              q: "Which job platform is currently supported?",
-              a: "At the moment Matchora focuses on LinkedIn job opportunities.",
-            },
-            {
-              q: "Is my resume secure?",
-              a: "Yes. Your resume is stored securely and is only used for resume analysis and recommendations.",
-            },
-            {
-              q: "Who is Matchora built for?",
-              a: "Students, fresh graduates and software engineers looking for tech opportunities.",
-            },
-          ].map((faq) => (
+      {/* TECHNOLOGY */}
+      <section className="bg-neutral-50 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+          <div className="text-center">
+            <span className="font-semibold uppercase tracking-widest text-violet-600">
+              Technology
+            </span>
+            <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+              Built with modern web technologies
+            </h2>
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-neutral-600">
+              Matchora uses a full-stack JavaScript architecture to support
+              its web experience and product features.
+            </p>
+          </div>
 
+          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:mt-16 lg:grid-cols-6">
+            {technologies.map((tech) => (
+              <div
+                key={tech}
+                className="rounded-2xl border border-neutral-100 bg-white p-5 text-center shadow-sm sm:p-7"
+              >
+                <h3 className="font-bold">{tech}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRIVACY & SECURITY */}
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-24">
+        <div className="text-center">
+          <span className="font-semibold uppercase tracking-widest text-violet-600">
+            Privacy & Security
+          </span>
+          <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+            Your data matters
+          </h2>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-neutral-600">
+            Matchora uses Google authentication and handles resume and account
+            data to provide its features. Review the Privacy Policy for the
+            current details about data handling.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-16">
+          <div className="rounded-[28px] border border-neutral-100 bg-white p-7 shadow-sm sm:p-9">
+            <ShieldCheck className="text-violet-600" size={38} />
+            <h3 className="mt-6 text-xl font-bold">Google Sign-in</h3>
+            <p className="mt-4 leading-7 text-neutral-600">
+              Sign in using Google authentication to access your Matchora
+              account.
+            </p>
+          </div>
+
+          <div className="rounded-[28px] border border-neutral-100 bg-white p-7 shadow-sm sm:p-9">
+            <FileText className="text-emerald-600" size={38} />
+            <h3 className="mt-6 text-xl font-bold">Resume Data</h3>
+            <p className="mt-4 leading-7 text-neutral-600">
+              Resume information is used to support resume analysis and
+              personalized job-search features.
+            </p>
+          </div>
+
+          <div className="rounded-[28px] border border-neutral-100 bg-white p-7 shadow-sm sm:p-9">
+            <Compass className="text-blue-600" size={38} />
+            <h3 className="mt-6 text-xl font-bold">User Control</h3>
+            <p className="mt-4 leading-7 text-neutral-600">
+              Check Matchora's Privacy Policy for information about your data
+              and available account controls.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-6xl px-6 py-20 sm:px-8 lg:py-24">
+        <div className="text-center">
+          <span className="font-semibold uppercase tracking-widest text-violet-600">
+            FAQ
+          </span>
+          <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div className="mt-12 space-y-5 lg:mt-16">
+          {faqs.map((faq) => (
             <div
               key={faq.q}
-              className="bg-white rounded-3xl border border-neutral-100 shadow-sm p-8"
+              className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-sm sm:p-8"
             >
-
-              <h3 className="font-bold text-xl">
-
-                {faq.q}
-
-              </h3>
-
-              <p className="text-neutral-500 mt-4 leading-8">
-
-                {faq.a}
-
-              </p>
-
+              <h3 className="text-lg font-bold sm:text-xl">{faq.q}</h3>
+              <p className="mt-4 leading-7 text-neutral-600">{faq.a}</p>
             </div>
-
           ))}
-
         </div>
-
       </section>
 
-      {/* ================= CTA ================= */}
-
-      <section className="max-w-6xl mx-auto px-8 pb-24">
-
-        <div className="rounded-[40px] bg-gradient-to-r from-violet-600 to-indigo-600 text-white p-16 text-center">
-
-          <h2 className="text-5xl font-black leading-tight">
-
-            Ready To Discover
-            <br />
-            Your Next Tech Job?
-
+      {/* CTA */}
+      <section className="mx-auto max-w-6xl px-6 pb-20 sm:px-8 lg:pb-24">
+        <div className="rounded-[30px] bg-gradient-to-r from-violet-600 to-indigo-600 p-8 text-center text-white sm:rounded-[40px] sm:p-12 lg:p-16">
+          <h2 className="text-3xl font-black leading-tight sm:text-5xl">
+            Make your next tech job search more organized.
           </h2>
 
-          <p className="text-violet-100 text-lg mt-8 max-w-2xl mx-auto leading-8">
-
-            Join Matchora today and start discovering
-            LinkedIn software engineering opportunities,
-            improve your resume and organize your
-            complete job search.
-
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-violet-100">
+            Explore opportunities, understand your profile, track applications,
+            and keep learning with Matchora.
           </p>
 
           <Link
             to="/"
-            className="inline-flex items-center gap-3 bg-white text-violet-700 font-semibold rounded-2xl px-8 py-4 mt-10 hover:scale-105 transition"
+            className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-white px-7 py-4 font-semibold text-violet-700 transition hover:scale-105"
           >
-
             Start Matching
-
             <ArrowRight size={18} />
-
           </Link>
-
         </div>
-
       </section>
 
-      {/* ================= FOOTER ================= */}
-
+      {/* FOOTER */}
       <footer className="border-t border-neutral-200">
-
-        <div className="max-w-7xl mx-auto px-8 py-10 flex flex-col lg:flex-row justify-between items-center gap-6">
-
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-10 text-center lg:flex-row lg:px-8 lg:text-left">
           <div>
-
             <h2 className="text-2xl font-black">
-
-              Match
-              <span className="text-violet-600">
-                ora
-              </span>
-
+              Match<span className="text-violet-600">ora</span>
             </h2>
-
-            <p className="text-neutral-500 mt-2">
-
-              AI Powered Career Platform
-              For Software Engineers.
-
+            <p className="mt-2 text-neutral-500">
+              A workspace for your technology job search.
             </p>
-
           </div>
 
-          <div className="flex gap-8 text-sm">
-
-            <Link
-              to="/"
-              className="hover:text-violet-600"
-            >
+          <div className="flex flex-wrap justify-center gap-6 text-sm">
+            <Link to="/" className="transition hover:text-violet-600">
               Home
             </Link>
-
-            <Link
-              to="/privacy"
-              className="hover:text-violet-600"
-            >
+            <Link to="/privacy" className="transition hover:text-violet-600">
               Privacy
             </Link>
-
-            <Link
-              to="/terms"
-              className="hover:text-violet-600"
-            >
+            <Link to="/terms" className="transition hover:text-violet-600">
               Terms
             </Link>
-
           </div>
 
           <p className="text-sm text-neutral-400">
-
-            © {new Date().getFullYear()} Matchora.
-            All rights reserved.
-
+            © {new Date().getFullYear()} Matchora. All rights reserved.
           </p>
-
         </div>
-
       </footer>
-
     </div>
   );
 }
