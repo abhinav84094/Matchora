@@ -4,12 +4,14 @@ import {
   generateRoadmap,
   getMyRoadmaps,
   getRoadmapById,
+  updateRoadmapProgress,
 } from "../controllers/studyController.js";
 
 import authMiddleware from "../middleware/authMiddleware.js";
 import { requirePro } from "../middleware/requirePro.js";
 
 const router = express.Router();
+
 
 // GET /api/study/resources
 // Pro users only
@@ -22,5 +24,8 @@ router.post("/roadmaps", authMiddleware, generateRoadmap);
 router.get("/roadmaps", authMiddleware, getMyRoadmaps);
 
 router.get("/roadmaps/:id", authMiddleware, getRoadmapById);
+
+
+router.patch("/roadmaps/:id/progress", authMiddleware, updateRoadmapProgress);
 
 export default router;

@@ -171,6 +171,12 @@ export const generateRoadmap = async (req, res) => {
 
     quotaConsumed = true;
 
+    generatedRoadmap.phases.forEach((phase, phaseIndex) => {
+      phase.tasks.forEach((task, taskIndex) => {
+        task.id = `phase-${phaseIndex + 1}-task-${taskIndex + 1}`;
+      });
+    });
+
     const roadmap = await Roadmap.create({
       user: userId,
       title: generatedRoadmap.title,
@@ -257,6 +263,70 @@ export const getRoadmapById = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to fetch roadmap.",
+    });
+  }
+};
+
+
+
+
+export const updateRoadmapProgress = async (req, res) => {
+  try {
+    const { itemId, completed } = req.body;
+
+    if (
+      typeof itemId !== "string" ||
+      typeof completed !== "boolean"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "itemId and completed are required.",
+      });
+    }
+
+    const roadmap = await Roadmap.findOne({
+      _id: req.params.id,
+      user: req.user._id,
+    });
+
+    if (!roadmap) {
+      return res.status(404).json({
+        success: false,
+        message: "Roadmap not found.",
+      });
+    }
+
+    const taskExists = roadmap.roadmapData.phases?.some((phase) =>
+      phase.tasks?.some((task) => task.id === itemId)
+    );
+
+    if (!taskExists) {
+      return res.status(400).json({
+        success: false,
+        message: "Task does not belong to this roadmap.",
+      });
+    }
+
+    const update = completed
+      ? { $addToSet: { completedItems: itemId } }
+      : { $pull: { completedItems: itemId } };
+
+    await Roadmap.updateOne(
+      { _id: roadmap._id, user: req.user._id },
+      update
+    );
+
+    return res.status(200).json({
+      success: true,
+      itemId,
+      completed,
+    });
+  } catch (error) {
+    console.error("Roadmap progress update error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update roadmap progress.",
     });
   }
 };
