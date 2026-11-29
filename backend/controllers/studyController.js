@@ -2,6 +2,10 @@ import Resume from "../models/Resume.js";
 import SkillResource from "../models/SkillResource.js";
 // import { getGeminiResources } from "../services/geminiService.js";
 
+import User from "../models/User.js";
+import Roadmap from "../models/Roadmap.js";
+import { generateCareerRoadmap } from "../services/careerRoadmapService.js";
+
 export const getStudyResources = async (req, res) => {
 
   try {
@@ -83,4 +87,117 @@ export const getStudyResources = async (req, res) => {
 
   }
 
+};
+
+
+export const generateRoadmap = async (req, res) => {
+  let quotaConsumed = false;
+
+  try {
+    const targetRole =
+      typeof req.body.targetRole === "string"
+        ? req.body.targetRole.trim()
+        : "";
+
+    if (targetRole.length < 2 || targetRole.length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid target role.",
+      });
+    }
+
+    const userId = req.user._id;
+
+    // Older user documents may not have this field yet.
+    await User.updateOne(
+      {
+        _id: userId,
+        $or: [
+          { roadmapQuotaRemaining: { $exists: false } },
+          { roadmapQuotaRemaining: null },
+        ],
+      },
+      {
+        $set: { roadmapQuotaRemaining: 3 },
+      }
+    );
+
+    const user = await User.findById(userId).select("roadmapQuotaRemaining");
+
+    if (!user || user.roadmapQuotaRemaining < 1) {
+      return res.status(403).json({
+        success: false,
+        code: "ROADMAP_QUOTA_EXHAUSTED",
+        message: "Your roadmap quota is exhausted. Upgrade to Premium to get more generations.",
+      });
+    }
+
+    const resume = await Resume.findOne({ user: userId });
+
+    if (!resume) {
+      return res.status(404).json({
+        success: false,
+        message: "Resume not found. Please upload your resume first.",
+      });
+    }
+
+    // Generate first. If AI fails, quota is untouched.
+    const generatedRoadmap = await generateCareerRoadmap({
+      resume,
+      targetRole,
+    });
+
+    // Atomic decrement prevents simultaneous requests from overspending.
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        roadmapQuotaRemaining: { $gte: 1 },
+      },
+      {
+        $inc: { roadmapQuotaRemaining: -1 },
+      },
+      {
+        new: true,
+      }
+    );
+
+    if (!updatedUser) {
+      return res.status(403).json({
+        success: false,
+        code: "ROADMAP_QUOTA_EXHAUSTED",
+        message: "Your roadmap quota is exhausted. Upgrade to Premium to get more generations.",
+      });
+    }
+
+    quotaConsumed = true;
+
+    const roadmap = await Roadmap.create({
+      user: userId,
+      title: generatedRoadmap.title,
+      targetRole,
+      summary: generatedRoadmap.summary,
+      roadmapData: generatedRoadmap,
+    });
+
+    return res.status(201).json({
+      success: true,
+      roadmap,
+      roadmapQuotaRemaining: updatedUser.roadmapQuotaRemaining,
+    });
+  } catch (error) {
+    console.error("Roadmap generation error:", error);
+
+    // If generation succeeded but saving failed, refund the consumed use.
+    if (quotaConsumed) {
+      await User.updateOne(
+        { _id: req.user._id },
+        { $inc: { roadmapQuotaRemaining: 1 } }
+      );
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to generate roadmap. Please try again.",
+    });
+  }
 };
