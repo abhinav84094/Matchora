@@ -147,6 +147,53 @@ export const generateRoadmap = async (req, res) => {
       targetRole,
     });
 
+    // Attach verified learning materials from SkillResource collection.
+    const resourceSkills = [
+      ...new Set(
+        generatedRoadmap.phases.flatMap((phase) =>
+          phase.tasks.flatMap((task) =>
+            Array.isArray(task.relatedSkills)
+              ? task.relatedSkills
+              : []
+          )
+        )
+      ),
+    ];
+
+    const skillResources = await SkillResource.find({
+      skill: { $in: resourceSkills },
+      isActive: true,
+    }).lean();
+
+    const resourceMap = new Map(
+      skillResources.map((item) => [
+        item.skill.trim().toLowerCase(),
+        item,
+      ])
+    );
+
+    generatedRoadmap.phases.forEach((phase) => {
+      phase.tasks.forEach((task) => {
+        const materials = [];
+
+        for (const skill of task.relatedSkills || []) {
+          const resource = resourceMap.get(skill.trim().toLowerCase());
+
+          if (!resource) continue;
+
+          materials.push(
+            ...resource.resources.map((item) => ({
+              type: item.type,
+              title: item.title,
+              url: item.url,
+            }))
+          );
+        }
+
+        task.learningMaterials = materials;
+      });
+    });
+
     // Atomic decrement prevents simultaneous requests from overspending.
     const updatedUser = await User.findOneAndUpdate(
       {
