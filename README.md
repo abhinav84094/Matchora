@@ -23,13 +23,6 @@ Job seekers often have to search across listings, assess whether their skills an
 - **Admin and feedback routes:** Backend routes support feedback submission and administrative job and analytics operations.
 - **Progressive Web App support:** PWA plugin and registration are configured in the frontend.
 
-### Not implemented or not verified as operational
-
-- Automated job discovery, scraping, or scheduled job ingestion is not enabled by the backend startup. Recommendations rely on active job documents already in MongoDB.
-- A Naukri scraper file exists, but live ingestion from job platforms is not verified.
-- The login page contains illustrative product previews; those sample cards and values are not live listings or user data.
-- A deployment platform or deployment process is not identified in the repository.
-
 ## Tech Stack
 
 | Area | Technologies found in the repository |
@@ -160,9 +153,3 @@ The ATS score is calculated by application code from extracted resume informatio
 
 [https://github.com/abhinav84094/Matchora](https://github.com/abhinav84094/Matchora)
 
-## Submission Notes
-
-- Job recommendations depend on job records already present in MongoDB; automatic job ingestion is not enabled in the repository.
-- The repository does not document a supported Node.js version or deployment process.
-- Keep API keys, OAuth secrets, database credentials, and payment secrets out of the repository.
-- The live site and demo video above were provided by the project owner; their operation and access permissions should be checked before submission.
