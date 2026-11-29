@@ -13,6 +13,7 @@ export default function CareerRoadmap() {
   const [pageLoading, setPageLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState("roadmap");
+  const [selectedPlaylistTask, setSelectedPlaylistTask] = useState(null);
 
   const roleOptions = [
     "Frontend Developer",
@@ -93,6 +94,8 @@ export default function CareerRoadmap() {
         throw new Error(data.message || "Could not generate roadmap.");
       }
 
+      setSelectedPlaylistTask(null);
+
       setSelectedRoadmap(data.roadmap);
       setQuota(data.roadmapQuotaRemaining);
       await loadRoadmaps();
@@ -116,6 +119,8 @@ export default function CareerRoadmap() {
       if (!response.ok) {
         throw new Error(data.message || "Could not open roadmap.");
       }
+
+      setSelectedPlaylistTask(null);
 
       setSelectedRoadmap(data.roadmap);
       
@@ -152,6 +157,48 @@ export default function CareerRoadmap() {
         : (current.completedItems || []).filter((id) => id !== itemId),
     }));
   }
+
+  async function updateLearningResourceProgress(taskId, resourceId, completed) {
+  if (!selectedRoadmap) return;
+
+  setError("");
+
+  try {
+    const response = await fetch(
+      `${API_URL}/api/study/roadmaps/${selectedRoadmap._id}/resources-progress`,
+      {
+        method: "PATCH",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ taskId, resourceId, completed }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not update resource progress.");
+    }
+
+    const progressId = `${taskId}:${resourceId}`;
+
+    setSelectedRoadmap((current) => ({
+      ...current,
+      completedLearningResources: completed
+        ? [
+            ...new Set([
+              ...(current.completedLearningResources || []),
+              progressId,
+            ]),
+          ]
+        : (current.completedLearningResources || []).filter(
+            (id) => id !== progressId
+          ),
+    }));
+  } catch (err) {
+    setError(err.message);
+  }
+}
 
   const roadmapData = selectedRoadmap?.roadmapData;
 
@@ -336,97 +383,234 @@ export default function CareerRoadmap() {
 
                 {/* Career Roadmap tab */}
                 {activeTab === "roadmap" && (
-                <div className="mt-6 flex flex-col gap-5">
-                    {(roadmapData?.phases || []).map((phase, phaseIndex) => (
-                    <article key={`${phase.title}-${phaseIndex}`}>
-                        <h3 className="font-semibold text-neutral-900">
-                        {phaseIndex + 1}. {phase.title}
-                        </h3>
+                <div className="mt-6">
+                  {selectedPlaylistTask ? (
+                    <section>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPlaylistTask(null)}
+                        className="mb-5 text-sm font-medium text-violet-700 hover:text-violet-900"
+                      >
+                        ← Back to roadmap
+                      </button>
 
-                        <p className="mt-1 text-sm text-neutral-500">
-                        {phase.objective}
-                        </p>
+                      {(() => {
+                        const { task, phaseTitle } = selectedPlaylistTask;
+                        const materials = task.learningMaterials || [];
+                        const completedResources =
+                          selectedRoadmap.completedLearningResources || [];
 
-                        <div className="mt-3 flex flex-col gap-2">
-                        {(phase.tasks || []).map((task) => {
-                            const isCompleted = (
-                            selectedRoadmap.completedItems || []
-                            ).includes(task.id);
+                        const completedCount = materials.filter((material) =>
+                          completedResources.includes(`${task.id}:${material.id}`)
+                        ).length;
 
-                            return (
-                            <label
-                                key={task.id}
-                                className="flex cursor-pointer gap-3 rounded-lg border border-neutral-200 p-3"
-                            >
-                                <input
-                                type="checkbox"
-                                checked={isCompleted}
-                                onChange={(event) =>
-                                    updateProgress(task.id, event.target.checked)
-                                }
-                                className="mt-1 accent-violet-600"
+                        return (
+                          <>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
+                              {phaseTitle}
+                            </p>
+
+                            <h3 className="mt-1 text-xl font-bold text-neutral-900">
+                              {task.title}
+                            </h3>
+
+                            <p className="mt-2 text-sm text-neutral-500">
+                              {task.description}
+                            </p>
+
+                            <div className="mt-5 rounded-xl border border-violet-100 bg-violet-50 p-4">
+                              <div className="flex items-center justify-between gap-3">
+                                <span className="text-sm font-semibold text-violet-900">
+                                  Playlist progress
+                                </span>
+                                <span className="text-sm font-medium text-violet-800">
+                                  {completedCount} / {materials.length} completed
+                                </span>
+                              </div>
+
+                              <div className="mt-3 h-2 overflow-hidden rounded-full bg-violet-100">
+                                <div
+                                  className="h-full rounded-full bg-violet-600 transition-all"
+                                  style={{
+                                    width: materials.length
+                                      ? `${(completedCount / materials.length) * 100}%`
+                                      : "0%",
+                                  }}
                                 />
+                              </div>
+                            </div>
 
-                                <span className="min-w-0 flex-1">
-                                <span
-                                    className={`block text-sm font-medium ${
-                                    isCompleted
-                                        ? "text-neutral-400 line-through"
-                                        : "text-neutral-800"
-                                    }`}
+                            {materials.length > 0 ? (
+                              <div className="mt-4 flex flex-col gap-3">
+                                {materials.map((material, index) => {
+                                  const progressId = `${task.id}:${material.id}`;
+                                  const isCompleted =
+                                    completedResources.includes(progressId);
+
+                                  return (
+                                    <div
+                                      key={material.id || `${material.url}-${index}`}
+                                      className="flex items-start gap-3 rounded-xl border border-neutral-200 p-4"
+                                    >
+                                      <input
+                                        type="checkbox"
+                                        checked={isCompleted}
+                                        onChange={(event) =>
+                                          updateLearningResourceProgress(
+                                            task.id,
+                                            material.id,
+                                            event.target.checked
+                                          )
+                                        }
+                                        disabled={!material.id}
+                                        aria-label={`Mark ${material.title} as completed`}
+                                        className="mt-1 accent-violet-600"
+                                      />
+
+                                      <div className="min-w-0 flex-1">
+                                        <a
+                                          href={material.url}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className={`text-sm font-medium underline underline-offset-2 ${
+                                            isCompleted
+                                              ? "text-neutral-400"
+                                              : "text-violet-700 hover:text-violet-900"
+                                          }`}
+                                        >
+                                          {index + 1}. {material.title}
+                                        </a>
+
+                                        <p className="mt-1 text-xs text-neutral-500">
+                                          {material.type}
+                                        </p>
+                                      </div>
+
+                                      {isCompleted && (
+                                        <CheckCircle2
+                                          size={18}
+                                          className="shrink-0 text-green-600"
+                                        />
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <p className="mt-4 rounded-lg border border-neutral-200 p-4 text-sm text-neutral-500">
+                                No learning resources are available for this task yet.
+                              </p>
+                            )}
+                          </>
+                        );
+                      })()}
+                    </section>
+                  ) : (
+                    <div className="flex flex-col gap-5">
+                      {(roadmapData?.phases || []).map((phase, phaseIndex) => (
+                        <article key={`${phase.title}-${phaseIndex}`}>
+                          <h3 className="font-semibold text-neutral-900">
+                            {phaseIndex + 1}. {phase.title}
+                          </h3>
+
+                          <p className="mt-1 text-sm text-neutral-500">
+                            {phase.objective}
+                          </p>
+
+                          <div className="mt-3 flex flex-col gap-3">
+                            {(phase.tasks || []).map((task) => {
+                              const isCompleted = (
+                                selectedRoadmap.completedItems || []
+                              ).includes(task.id);
+
+                              const materials = task.learningMaterials || [];
+                              const completedResources =
+                                selectedRoadmap.completedLearningResources || [];
+
+                              const completedCount = materials.filter((material) =>
+                                completedResources.includes(`${task.id}:${material.id}`)
+                              ).length;
+
+                              return (
+                                <article
+                                  key={task.id}
+                                  className="rounded-xl border border-neutral-200 p-4"
                                 >
-                                    {task.title}
-                                </span>
+                                  <div className="flex items-start gap-3">
+                                    <input
+                                      type="checkbox"
+                                      checked={isCompleted}
+                                      onChange={(event) =>
+                                        updateProgress(task.id, event.target.checked)
+                                      }
+                                      aria-label={`Mark task ${task.title} as completed`}
+                                      className="mt-1 accent-violet-600"
+                                    />
 
-                                <span className="mt-1 block text-sm text-neutral-500">
-                                    {task.description}
-                                </span>
+                                    <div className="min-w-0 flex-1">
+                                      <h4
+                                        className={`text-sm font-medium ${
+                                          isCompleted
+                                            ? "text-neutral-400 line-through"
+                                            : "text-neutral-800"
+                                        }`}
+                                      >
+                                        {task.title}
+                                      </h4>
 
-                                {task.learningMaterials?.length > 0 && (
-                                  <div className="mt-3">
-                                    <p className="text-xs font-semibold text-neutral-700">
-                                      Learning materials
-                                    </p>
+                                      <p className="mt-1 text-sm text-neutral-500">
+                                        {task.description}
+                                      </p>
 
-                                    <ul className="mt-1 flex flex-col gap-1">
-                                      {task.learningMaterials.map((material, index) => (
-                                        <li key={`${material.url}-${index}`}>
-                                          <a
-                                            href={material.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-sm text-violet-700 underline underline-offset-2 hover:text-violet-900"
-                                          >
-                                            {material.title}
-                                          </a>
-                                          <span className="ml-2 text-xs text-neutral-500">
-                                            {material.type}
-                                          </span>
-                                        </li>
-                                      ))}
-                                    </ul>
+                                      {task.estimatedHours && (
+                                        <p className="mt-2 text-xs text-neutral-400">
+                                          Estimated: {task.estimatedHours} hours
+                                        </p>
+                                      )}
+                                    </div>
+
+                                    {isCompleted && (
+                                      <CheckCircle2
+                                        size={17}
+                                        className="shrink-0 text-green-600"
+                                      />
+                                    )}
                                   </div>
-                                )}
 
-                                {task.estimatedHours && (
-                                    <span className="mt-1 block text-xs text-neutral-400">
-                                    Estimated: {task.estimatedHours} hours
-                                    </span>
-                                )}
-                                </span>
+                                  {materials.length > 0 && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setSelectedPlaylistTask({
+                                          task,
+                                          phaseTitle: phase.title,
+                                        })
+                                      }
+                                      className="mt-4 flex w-full items-center justify-between gap-3 rounded-lg border border-violet-200 bg-violet-50 p-3 text-left hover:bg-violet-100"
+                                    >
+                                      <span className="min-w-0">
+                                        <span className="block text-sm font-semibold text-violet-900">
+                                          <BookOpen size={15} className="mr-2 inline" />
+                                          Learning playlist
+                                        </span>
+                                        <span className="mt-1 block text-xs text-violet-700">
+                                          {materials.length} resources · {completedCount} completed
+                                        </span>
+                                      </span>
 
-                                {isCompleted && (
-                                <CheckCircle2
-                                    size={17}
-                                    className="shrink-0 text-green-600"
-                                />
-                                )}
-                            </label>
-                            );
-                        })}
-                        </div>
-                    </article>
-                    ))}
+                                      <span className="shrink-0 text-sm font-medium text-violet-800">
+                                        Open →
+                                      </span>
+                                    </button>
+                                  )}
+                                </article>
+                              );
+                            })}
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 )}
 
