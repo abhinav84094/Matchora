@@ -201,3 +201,62 @@ export const generateRoadmap = async (req, res) => {
     });
   }
 };
+
+
+
+export const getMyRoadmaps = async (req, res) => {
+  try {
+    const roadmaps = await Roadmap.find({ user: req.user._id })
+      .select("title targetRole summary completedItems createdAt updatedAt")
+      .sort({ updatedAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      roadmaps,
+    });
+  } catch (error) {
+    console.error("Fetch roadmaps error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch saved roadmaps.",
+    });
+  }
+};
+
+
+
+export const getRoadmapById = async (req, res) => {
+  try {
+    const roadmap = await Roadmap.findOne({
+      _id: req.params.id,
+      user: req.user._id,
+    });
+
+    if (!roadmap) {
+      return res.status(404).json({
+        success: false,
+        message: "Roadmap not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      roadmap,
+    });
+  } catch (error) {
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid roadmap ID.",
+      });
+    }
+
+    console.error("Fetch roadmap error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch roadmap.",
+    });
+  }
+};
