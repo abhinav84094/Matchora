@@ -24,6 +24,18 @@ const roadmapSchema = {
                 estimatedHours: { type: "number" },
                 deliverable: { type: "string" },
                 relatedSkills: {type: "ARRAY", items: { type: "STRING" },},
+                learningMaterials: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      type: { type: "string" },
+                      title: { type: "string" },
+                      url: { type: "string" },
+                    },
+                    required: ["type", "title", "url"],
+                  },
+                },
               },
               required: [
                 "title",
@@ -33,18 +45,7 @@ const roadmapSchema = {
                 "learningMaterials",
                 "relatedSkills",
               ],
-              learningMaterials: {
-                type: "array",
-                items: {
-                  type: "object",
-                  properties: {
-                    type: { type: "string" },
-                    title: { type: "string" },
-                    url: { type: "string" },
-                  },
-                  required: ["type", "title", "url"],
-                },
-              },
+              
             },
           },
         },
