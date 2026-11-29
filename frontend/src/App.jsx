@@ -13,6 +13,7 @@ import AboutMatchora from "./pages/AboutMatchora.jsx";
 import Privacy from "./pages/Privacy.jsx";
 import Pricing from "./pages/Pricing.jsx";
 import JobManagement from "./pages/JobManagement.jsx";
+import CareerRoadmap from "./pages/CareerRoadmap.jsx";
 
 
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard.jsx"));
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/recommendations" element={<Recommendations />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/applications" element={<Applications />} />
+        <Route path="/career-roadmap" element={<CareerRoadmap />} />
         
         {/* more routes get added here as we build each page */}
       </Route>
